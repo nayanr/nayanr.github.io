@@ -1,225 +1,150 @@
-<!DOCTYPE HTML>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nayan Ranjan — Senior Software Engineer</title>
+<link rel="icon" type="image/jpg" href="images/N.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf8f5;--ink:#1a1a1a;--ink-2:#3d3d3d;--muted:#6b6b6b;
+    --line:#e7e4dd;--accent:#c2410c;--accent-bg:#fff0e6;--card:#ffffff;
+    --sans:'Inter',system-ui,sans-serif;
+    --serif:'Instrument Serif',ui-serif,Georgia,serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#1a1916;--ink:#f1ece3;--ink-2:#d6cfbf;--muted:#9d9689;--line:#2e2c27;--card:#24221e;--accent:#fb923c;--accent-bg:#2a1810}
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;font-weight:400}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:.2s}
+  a:hover{border-bottom-color:var(--accent)}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:28px 24px;max-width:960px;margin:0 auto}
+  nav .brand{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink)}
+  nav .brand i{font-style:italic;color:var(--accent)}
+  nav ul{list-style:none;display:flex;gap:28px}
+  nav ul a{color:var(--muted);font-size:14px;border:none}
+  nav ul a:hover{color:var(--ink)}
+  header.hero{padding:90px 0 60px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-bg);padding:4px 10px;border-radius:4px;display:inline-block;margin-bottom:28px}
+  h1.lede{font-family:var(--serif);font-weight:500;font-size:clamp(42px,6vw,68px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-bottom:26px}
+  h1.lede i{font-style:italic;color:var(--accent)}
+  .hero p{font-size:19px;color:var(--ink-2);max-width:640px;margin-bottom:14px}
+  .hero .meta{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+  .hero .meta span::before{content:"◦ ";color:var(--accent);margin-right:4px}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px}
+  .section-head h2{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.02em}
+  .section-head h2 i{font-style:italic;color:var(--accent)}
+  .section-head a{font-family:var(--mono);font-size:13px;color:var(--muted);border:none}
+  .section-head a:hover{color:var(--accent)}
+  .about p{font-size:17px;color:var(--ink-2);margin-bottom:16px}
+  .about p a{color:var(--accent);border-bottom:1px solid var(--accent)}
+  .stack{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .stack .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .stack .item .k{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+  .stack .item .v{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em}
+  .stack .item .d{font-size:13px;color:var(--muted);margin-top:4px}
+  .projects{display:grid;gap:22px}
+  .pcard{display:grid;grid-template-columns:100px 1fr;gap:28px;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.25s}
+  .pcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 20px #0001}
+  .pcard .year{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+  .pcard h3{font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:6px;letter-spacing:-.01em}
+  .pcard h3 i{color:var(--accent);font-style:italic}
+  .pcard p{color:var(--ink-2);font-size:15px;margin-bottom:10px}
+  .pcard .tags{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .pcard .tags span{margin-right:14px}
+  @media(max-width:600px){.pcard{grid-template-columns:1fr}.pcard .year{padding-top:0}}
+  footer{padding:60px 24px;border-top:1px solid var(--line);margin-top:40px;text-align:center;max-width:720px;margin-left:auto;margin-right:auto}
+  footer h2{font-family:var(--serif);font-weight:500;font-size:44px;letter-spacing:-.02em;margin-bottom:18px}
+  footer h2 i{color:var(--accent);font-style:italic}
+  footer .links{display:flex;gap:20px;justify-content:center;margin-top:26px;font-family:var(--mono);font-size:13px;flex-wrap:wrap}
+  footer .credit{margin-top:40px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#">Nayan <i>Ranjan</i></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="mailto:nynrnjn@gmail.com">Contact</a></li>
+  </ul>
+</nav>
 
-<html>
-	<head>
-		<title>Nayan</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="icon" type="image/jpg" img src="images/N.jpg">
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload landing">
-		<div id="page-wrapper">
+<header class="hero wrap">
+  <span class="tag">◦ Senior Software Engineer · Bangalore</span>
+  <div style="display:flex;gap:26px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+    <img src="images/nayan.jpg" alt="Nayan Ranjan" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:1px solid var(--line)" />
+    <h1 class="lede" style="margin-bottom:0;flex:1;min-width:260px">Nayan <i>Ranjan</i></h1>
+  </div>
+  <p>Senior Software Engineer at <a href="#">Rippling</a>, working on the IT infrastructure platform — designing and shipping end-to-end backend services. Previously four years at Walmart / Sam's Club on omni-channel retail.</p>
+  <p>Interested in distributed systems, microservices, and backend infrastructure.</p>
+  <div class="meta">
+    <span>Rippling · IT Infrastructure</span>
+    <span>IIT Kanpur · Electrical Eng.</span>
+    <span>Bangalore, IN</span>
+  </div>
+</header>
 
-			<!-- Header -->
-				<header id="header">
-					<h1 id="logo"><a href="index.html">Nayan Ranjan</a></h1>
-					<nav id="nav">
-						<ul>
-							<li><a href="index.html">Home</a></li>
-						</ul>
-					</nav>
-				</header>
+<section id="about" class="wrap about">
+  <div class="section-head"><h2>About <i>me</i></h2></div>
+  <p>Senior software engineer based in Bangalore, with 6+ years building distributed backend systems. B.Tech in Electrical Engineering from IIT Kanpur.</p>
+  <p>At Rippling, I work on the IT infrastructure platform — designing and shipping end-to-end backend services for device management, taking tech-lead responsibilities across teams. Before that, four years at Walmart / Sam's Club on omni-channel retail and supply-chain backends.</p>
+  <p>My interests sit around distributed systems, microservices, and backend infrastructure — system design, async/event-driven pipelines, database performance, and the glue between services.</p>
+  <div class="stack">
+    <div class="item"><div class="k">Now</div><div class="v">Rippling</div><div class="d">IT Infrastructure · Senior SWE</div></div>
+    <div class="item"><div class="k">Previously</div><div class="v">Walmart / Sam's Club</div><div class="d">2020–2024 · SWE I → II</div></div>
+    <div class="item"><div class="k">Education</div><div class="v">IIT Kanpur</div><div class="d">B.Tech, Electrical Engineering</div></div>
+    <div class="item"><div class="k">Stack</div><div class="v">Java · Python · Kafka</div><div class="d">Spring Boot · Kubernetes · AWS · Azure</div></div>
+  </div>
+</section>
 
-			<!-- Banner -->
-				<section id="banner">
-					<div class="content">
-						<header>
-							<h2>Welcome Aboard</h2>
-							<p>Hey I am Nayan<br />
-							Thanks for visiting here,hope you get whatever brought you here.<br/>
-						        Have a nice day ahead !!		
-							</p>
-						</header>
-						<span class="image"><img src="images/pic01.jpg" alt="" /></span>
-					</div>
-					<a href="#one" class="goto-next scrolly">Next</a>
-				</section>
+<section id="work" class="wrap">
+  <div class="section-head"><h2>Side <i>projects</i></h2><a href="https://github.com/nayanr">GitHub →</a></div>
+  <div class="projects">
+    <div class="pcard">
+      <div class="year">Side</div>
+      <div>
+        <h3>Mask-RCNN nail detection</h3>
+        <p>Instance segmentation model for nails, built as the first step of a virtual try-on pipeline.</p>
+        <div class="tags"><span>PyTorch</span><span>Mask-RCNN</span><span>CV</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="year">Side</div>
+      <div>
+        <h3>Devbook</h3>
+        <p>A MERN social network for developers — profiles, posts, comments.</p>
+        <div class="tags"><span>Mongo</span><span>Express</span><span>React</span><span>Node</span></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="year">Side</div>
+      <div>
+        <h3>Generalized ML pipeline</h3>
+        <p>A small framework for bootstrapping ML experiments — data loaders, trainer, eval harness, swappable models.</p>
+        <div class="tags"><span>Python</span><span>PyTorch</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-			<!-- One -->
-				<section id="six" class="spotlight style1 bottom">
-					<span class="image fit main"><img src="images/IITK.jpg" alt="" /></span>
-					<div class="content">
-						<div class="container">
-							<div class="row">
-								<div class="col-4 col-12-medium">
-									<header>
-										<h2>Software Engineer III @ Walmart</h2>
-									</header>
-									<p> Working on a product involved in omni channel retail at Sams Club, working on a tech stack mostly involving java and spring.
-										<br>
-				
-									</p>
-								</div>
-								
-							</div>
-						</div>s
-					</div>
-					<a href="#six" class="goto-next scrolly">Next</a>
-				</section>
-				<section id="one" class="spotlight style1 bottom">
-					<span class="image fit main"><img src="images/IITK.jpg" alt="" /></span>
-					<div class="content">
-						<div class="container">
-							<div class="row">
-								<div class="col-4 col-12-medium">
-									<header>
-										<h2>My Academia</h2>
-										<p>Electrical Engineering Undergraduate</p>
-										<p>Indian Institute of Technology, Kanpur</p>
-									</header>
-								</div>
-								
-							</div>
-						</div>
-					</div>
-					<a href="#five" class="goto-next scrolly">Next</a>
-				</section>
-				<section id="five" class="spotlight style2 left">
-					<span class="image fit main"><img src="images/wlabs.jpg" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>Summer Internship at Walmart Labs </h2>
-							<p>Bangalore, June 2019 - July 2019</p>
-						</header>
-						<p> Worked on a time series forecasting problem for predicting when does an inventory comes back with an item after the time it goes out of stock for that item, the task was to develop a model to detect and figure out replenishment cycles for inventories based on historical data and purchase order releases.
-                        <br>
-
-                    </p>
-	
-					</div>
-					<a href="#two" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Two -->
-				<section id="two" class="spotlight style2 right">
-					<span class="image fit main"><img src="images/iima.jpg" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>Summer Internship at IIM Ahmedabad </h2>
-							<p>Prof. Apratim Guha, May 4 - June 26</p>
-						</header>
-						<p>Data Analysis and Neural Networks application for analyzing all the DRS instances which has occured in cricket history till now to check for the hypothesis that there is a bit of biasness prevailing inthe wat decision making has been in some particular cases.
-                            Used Pandas,Natural Language Tool Kit and DLL for accomplishing the analysis and classification tasks.
-                        <br>Made a scrapper to get all the data from cricinfo.com using BS4 and Selenium and JS</p>
-	
-					</div>
-					<a href="#three" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Three -->
-				<section id="three" class="spotlight style3 left">
-					<span class="image fit main bottom"><img src="images/my.jpg" alt="" /></span>
-					<div class="content">
-						<header>
-							<h2>Research Assistant to Prof. Viswanath Pingali</h2>
-							<p>IIM Ahmedabad, May 4 - June 26</p>
-						</header>
-						<p> Event study analysis of all the Mergers and Acquisitions that took place between the period of 2012 to 2017
-                        <br>Made a scrapper to procure all the data the stock prices for estimation and event windows using python libraries BeautifulSoup and Selenium 
-                        <br>Analysed all the data with a Event Study approach based on market model built up on Python to indicate how a specific pattern exists as to how the shareholders interpret the news of M & A.
-                        </p>
-						
-					</div>
-					<a href="#six" class="goto-next scrolly">Next</a>
-				</section>
-
-			<!-- Four -->
-				<section id="four" class="wrapper style1 special fade-up">
-					<div class="container">
-						<header class="major">
-							<h2>If you want to know more about me or the Projects</h2>
-							<p>You can reach me out any time anywhere, i would love to hear from you</p>
-						</header>
-						<div class="box alt">
-							<div class="row gtr-uniform">
-								
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon alt major fa-comment"></span>
-									<h3>Comments</h3>
-									<p>If you have any suggestions or some stuff with which i can help leave me a mail at nynrnjn@gmail.com</p>
-								</section>
-								
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon alt major fa-paper-plane"></span>
-									<h3>Connect with me</h3>
-									<p>Connect to know more about me or a detailed information of my work 
-								</br></p>
-								</section>
-								<section class="col-4 col-6-medium col-12-xsmall">
-									<span class="icon alt major fa-file"></span>
-									<h3>Resume - For Updated one please use my LinkedIn handle</h3>
-									<p><a href = 'https://drive.google.com/file/d/1H-BQIoFP4mSs1PJSOISwaTkn2PgHKQDE/view?usp=sharing'> CV </a>
-containing all information about me.</p>
-								</section>
-								
-							</div>
-						</div>
-						
-					</div>
-				</section>
-
-			<!-- Five -->
-				<section id="six" class="wrapper style1 special fade-up">
-					<div class="container">
-						<header class="major">
-							<h2>Some of the my work</h2>
-						</header>
-						<p>Working as a backend engineer on a product involved in omni channelretail and
-							supply chain in Sams Club at Walmart handling around 125K orders per day
-							<br>
-							• Designed and developed the entire feature for Batch Picking in clubs,
-							contributed in batch dispensing of orders and delivery from club initiative
-							
-							<br>
-							• Worked on majority of Azure cloud resources and contributed in migration of
-							applications to Walmart Native Cloud(Kubernetes framework)
-							<br>
-							• Was recognized with Bravo award for making important contributions and
-							releasing multiple features in quick time
-							<br>
-						Customized Mask-RCNN model for auto nail detection, for a use case of removing current colour and try on new colours for nails.
-							<br>
-                        <br>Full stack MERN based web app - Social Media for developers - Devbook
-                        <br>
-                        <br>Complete ML-pipeline with very generalised step by step process for data analysis, feature engineering, feature selection and deploying ML models from Jupyter Notebook.
-                        </p>
-						
-						
-					</div>
-					<a href="#four" class="goto-next scrolly">Next</a>
-
-				</section>
-	         
-				
-
-			<!-- Footer -->
-				<footer id="footer">
-					<ul class="icons">
-						
-						<li><a href="https://www.facebook.com/nayaniitk16" class="icon alt fa-facebook"><span class="label">Facebook</span></a></li>
-						<li><a href="https://www.linkedin.com/in/nayanranjan/" class="icon alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://www.instagram.com/nayyan_r/" class="icon alt fa-instagram"><span class="label">Instagram</span></a></li>
-						<li><a href="https://github.com/nayanr" class="icon alt fa-github"><span class="label">GitHub</span></a></li>
-						<li><a href="nynrnjn@gmail.com" class="icon alt fa-envelope"><span class="label">Email</span></a></li>
-					</ul>
-					<ul class="copyright">
-						<li>&copy;Nayan Ranjan. All rights reserved. 2018</li>
-					</ul>
-				</footer>
-
-		</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.dropotron.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-
-	</body>
+<footer>
+  <h2>Say <i>hello</i>.</h2>
+  <p style="color:var(--ink-2)">Feel free to reach out.</p>
+  <div class="links">
+    <a href="mailto:nynrnjn@gmail.com">nynrnjn@gmail.com</a>
+    <a href="https://github.com/nayanr">github / nayanr</a>
+    <a href="https://linkedin.com/in/nayanranjan">linkedin / nayanranjan</a>
+  </div>
+  <div class="credit">Preview: Sample 3 · Astro-style · typography-led</div>
+</footer>
+</body>
 </html>
